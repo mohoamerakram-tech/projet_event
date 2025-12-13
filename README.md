@@ -75,7 +75,8 @@ Des fonctionnalités avancées sont envisagées pour les futures versions :
 
 ## 👥 Auteurs
 
-*   **Mohamed Akram** - *Développeur Principal*
+*   **MohoAmer Akram** -
+*   **Bensat Saif Mohammed*
 
 ---
 *Projet réalisé dans le cadre d'un développement universitaire/personnel.*
