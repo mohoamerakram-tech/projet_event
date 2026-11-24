@@ -1,91 +1,101 @@
-# 📅 Plateforme de Gestion d'Événements
+# ENSA Events — Event Management Platform
 
-Une solution web moderne et intuitive pour la création, la gestion et la promotion d'événements. Conçue avec une architecture PHP native robuste et une interface utilisateur soignée au design "Glassmorphism".
+<p align="left">
+  <img src="https://img.shields.io/badge/PHP-8.0%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.0+">
+  <img src="https://img.shields.io/badge/MySQL-PDO-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL PDO">
+  <img src="https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap 5.3">
+  <img src="https://img.shields.io/badge/Architecture-MVC-1E293B?style=flat-square" alt="MVC Architecture">
+</p>
 
-![Status](https://img.shields.io/badge/Status-Active-success)
-![PHP](https://img.shields.io/badge/PHP-8.0%2B-777BB4)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3)
-
-## 📋 Description
-
-Ce projet est une plateforme SaaS (Software as a Service) simplifiée permettant à des administrateurs de gérer un catalogue d'événements et à des utilisateurs de s'y inscrire. L'accent est mis sur l'expérience utilisateur (UX) avec une interface fluide et responsive, et sur la fiabilité des fonctionnalités transactionnelles (billetterie, notifications).
-
-## ✨ Fonctionnalités Clés
-
-### 👤 Pour les Utilisateurs
-
-- **Authentification Sécurisée** : Inscription, connexion, et récupération de mot de passe.
-- **Catalogue d'Événements** : Recherche, filtrage par catégorie, et vues détaillées.
-- **Billetterie** : Inscription aux événements, génération de **e-billets PDF**.
-- **Espace Personnel** : Gestion du profil, historique des inscriptions, et sécurité (historique de connexion).
-
-### 🛡️ Pour les Administrateurs
-
-- **Tableau de Bord (Dashboard)** : Vue d'ensemble avec statistiques clés et graphiques.
-- **Gestion CRUD** : Création, modification et suppression d'événements, catégories et utilisateurs.
-- **Suivi des Inscriptions** : Liste des participants par événement.
-- **Notifications** : Système d'alerte pour les nouvelles créations ou modifications.
-
-## 🛠 Stack Technique
-
-- **Backend** : PHP 8 (Native / MVC Architecture), MySQL (PDO).
-- **Frontend** : HTML5, CSS3 (Custom Glass Theme), JavaScript (Vanilla).
-- **Framework CSS** : Bootstrap 5.
-- **Librairies** :
-  - `Chart.js` : Visualisation des données (Dashboard).
-  - `Sendinblue/Brevo` : Service d'envoi d'emails transactionnels.
-  - `FPDF` : Génération de tickets PDF.
-  - `QRCode.js` : Génération de QR Codes.
-
-## 🚀 Installation
-
-### Prérequis
-
-- PHP >= 8.0
-- Composer
-- Serveur Web (Apache/Nginx) ou XAMPP/WAMP
-- MySQL
-
-### Étapes
-
-1.  **Cloner le dépôt**
-
-    ```bash
-    git clone https://github.com/votre-username/projet_event.git
-    cd projet_event
-    ```
-
-2.  **Installer les dépendances**
-
-    ```bash
-    composer install
-    ```
-
-3.  **Configuration Base de Données**
-
-    - **Important** : Vous devez configurer et importer la base de données sur votre machine locale (PC).
-    - Créer une base de données MySQL.
-    - Importer le fichier SQL pour initialiser la structure et les données.
-    - Configurer le fichier `.env` ou `config/db.php` avec vos accès locaux.
-
-4.  **Lancer le projet**
-    - Via un serveur local (ex: `php -S localhost:8000 -t public`) ou en plaçant le dossier dans `htdocs`.
-
-## 🔮 Roadmap & Évolutions
-
-Des fonctionnalités avancées sont envisagées pour les futures versions :
-
-- **💳 Paiements en ligne** : Intégration de Stripe/PayPal pour la billetterie payante.
-- **🌍 Internationalisation** : Support multi-langues.
-- **📱 API Mobile** : Création d'une API REST pour applications natives.
-- **📊 Business Intelligence** : Statistiques avancées (taux de conversion, heatmaps).
-- **🔐 Sécurité Avancée** : Double authentification (2FA) et logs d'audit détaillés.
-
-## 👥 Auteurs
-
-- **MohoAmer Akram** -
-- \*_Bensat Saif Mohammed_
+A structured PHP 8 MVC web platform for publishing, managing, and registering for academic and institutional events, built with MySQL (PDO), role-based access control, brute-force authentication hardening, and an interactive administrative analytics dashboard.
 
 ---
 
-_Projet réalisé dans le cadre d'un développement universitaire/personnel._
+## Architecture Overview
+
+| Layer | Directory / Files | Responsibility |
+| --- | --- | --- |
+| **Front Controller** | `public/index.php` | Session bootstrap, route dispatch (`?page=...`), authentication guards |
+| **Controllers** | `controllers/` | Request handling for authentication, events, categories, registrations, notifications, profiles, password recovery, and dashboard analytics |
+| **Models** | `models/` | PDO database access for `User`, `Evenement`, `Categorie`, `Inscription`, `Favorite`, `Notification`, `PasswordReset`, and `LoginRateLimiter` |
+| **Services** | `services/MailService.php` | `.env` configuration loader and transactional password-reset emails via the Brevo (Sendinblue) API v3 SDK |
+| **Views** | `views/` | Modular templates (`header_public`, `header_user`, `header_admin`, `footer`) and feature views across `admin`, `auth`, `calendar`, `categories`, `events`, `home`, `inscriptions`, `notifications`, `users` |
+| **Database** | `config/db.php`, `gestion_evenements (8).sql` | PDO connection wrapper and relational SQL schema |
+
+---
+
+## Core Capabilities
+
+### User Features
+- **Account Management:** Registration with avatar upload validation, secure login, profile editing, and password updates.
+- **Password Recovery:** Expiring token generation (`PasswordReset`) delivered asynchronously via `MailService` (Brevo API).
+- **Event Discovery &amp; Registration:** Public event browsing, AJAX category/keyword filtering, calendar view, favorites management, registration tracking, and registration cancellation.
+- **Notifications:** In-app notification center with per-item and bulk read-status updates.
+
+### Administrator Features
+- **Analytics Dashboard:** JSON API endpoints (`dashboard_stats`, `dashboard_events_month`, `dashboard_categories`, `dashboard_participants`) powering Chart.js visualizations.
+- **Event &amp; Category CRUD:** Full lifecycle management for events and categories (including AJAX category creation).
+- **Participant Tracking &amp; Export:** Live AJAX participant filtering (grid/list modes) and UTF-8 CSV export (`InscriptionController::export`).
+
+---
+
+## Security Controls Implemented
+
+- **Password Hashing:** `bcrypt` (`PASSWORD_BCRYPT`, `cost = 12`) with transparent `password_needs_rehash` upgrades on login (`models/User.php`).
+- **Brute-Force Mitigation:** `LoginRateLimiter` enforces IP- and account-based attempt windows (`5` failed attempts within `300s` triggers a `900s` lockout) and cleans expired records.
+- **Database Access:** Parameterized PDO prepared statements across model queries.
+- **Upload Hygiene:** Extension allowlisting (`jpg`, `jpeg`, `png`, `gif`, `webp`) and explicit PHP upload error checks on user avatars.
+- **Secret Isolation:** API credentials (`BREVO_API_KEY`) are read from environment variables / gitignored `.env`, never hardcoded in source files.
+
+---
+
+## Local Setup
+
+### Prerequisites
+- PHP >= 8.0 with `pdo_mysql` extension
+- MySQL / MariaDB
+- Composer
+
+### Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/mohoamerakram-tech/projet_event.git
+   cd projet_event
+   ```
+
+2. **Install PHP dependencies**
+
+   ```bash
+   composer install
+   ```
+
+3. **Initialize the database**
+
+   - Create a MySQL database named `gestion_evenements`.
+   - Import `gestion_evenements (8).sql`.
+   - Update database credentials in `config/db.php` for your local environment.
+
+4. **Configure environment variables**
+
+   Create a `.env` file in the project root (ignored by `.gitignore`):
+
+   ```env
+   BREVO_API_KEY=your_brevo_api_key
+   ```
+
+5. **Run the development server**
+
+   ```bash
+   php -S localhost:8000 -t public
+   ```
+
+   Navigate to `http://localhost:8000`.
+
+---
+
+## Authors
+
+- **Akram Moho Amer** ([mohoamerakram-tech](https://github.com/mohoamerakram-tech))
+- **Saif Mohammed Bensat**
