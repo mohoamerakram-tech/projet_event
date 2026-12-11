@@ -5,7 +5,10 @@
   <img src="https://img.shields.io/badge/MySQL-PDO-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL PDO">
   <img src="https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap 5.3">
   <img src="https://img.shields.io/badge/Architecture-MVC-1E293B?style=flat-square" alt="MVC Architecture">
+  <img src="https://img.shields.io/badge/Worldline-1.048596-111827?style=flat-square" alt="Worldline 1.048596">
 </p>
+
+> *Keeping schedules, role boundaries, and expiring recovery tokens (D-Mail discipline) synchronized on a single hardened worldline.*
 
 A structured PHP 8 MVC web platform for publishing, managing, and registering for academic and institutional events, built with MySQL (PDO), role-based access control, brute-force authentication hardening, and an interactive administrative analytics dashboard.
 
@@ -99,3 +102,7 @@ A structured PHP 8 MVC web platform for publishing, managing, and registering fo
 
 - **Akram Moho Amer** ([mohoamerakram-tech](https://github.com/mohoamerakram-tech))
 - **Saif Mohammed Bensat**
+
+---
+
+*Divergence Meter: `1.048596` · El Psy Kongroo.*
